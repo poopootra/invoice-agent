@@ -1,0 +1,22 @@
+{
+  "name": "@invoice/core",
+  "version": "0.1.0",
+  "description": "台帳の状態遷移と照合。画面、CLI、MCPで共通に使う",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "test": "node --disable-warning=ExperimentalWarning --import tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@invoice/ai": "workspace:*",
+    "@invoice/db": "workspace:*",
+    "@invoice/pdf": "workspace:*",
+    "@invoice/schemas": "workspace:*",
+    "@invoice/zengin": "workspace:*"
+  }
+}

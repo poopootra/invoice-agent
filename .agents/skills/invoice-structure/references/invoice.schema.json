@@ -1,0 +1,61 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "issuer", "recipient", "invoice_number", "issued_on", "due_on", "due_text",
+    "subtotal", "tax", "total", "bank_name", "bank_code", "branch_name",
+    "branch_code", "account_type", "account_number", "account_holder_kana",
+    "fee_bearer", "items", "tax_breakdown", "notes"
+  ],
+  "properties": {
+    "issuer": {"title": "請求元", "type": ["string", "null"]},
+    "recipient": {"title": "請求先", "type": ["string", "null"], "description": "宛先の会社名。法人格を含めて原文のまま。敬称・部署・担当者名は除く"},
+    "invoice_number": {"title": "請求番号", "type": ["string", "null"]},
+    "issued_on": {"title": "発行日", "type": ["string", "null"], "description": "YYYY-MM-DD"},
+    "due_on": {"title": "支払期限", "type": ["string", "null"], "description": "YYYY-MM-DD"},
+    "due_text": {"title": "支払期限の原文", "type": ["string", "null"]},
+    "subtotal": {"title": "税抜金額", "type": ["integer", "null"], "description": "税抜で明記された小計、円。税込の小計や計算で求めた値は入れない"},
+    "tax": {"title": "消費税", "type": ["integer", "null"], "description": "明記された消費税の総額、円。税率別の税額しかない場合は合算せずnull"},
+    "total": {"title": "請求額（税込）", "type": ["integer", "null"], "description": "当月の税込請求額、円"},
+    "bank_name": {"title": "銀行名", "type": ["string", "null"]},
+    "bank_code": {"title": "銀行コード", "type": ["string", "null"], "description": "半角数字4桁"},
+    "branch_name": {"title": "支店名", "type": ["string", "null"]},
+    "branch_code": {"title": "支店コード", "type": ["string", "null"], "description": "半角数字3桁"},
+    "account_type": {"title": "口座種別", "type": ["string", "null"], "enum": ["1", "2", "4", "9", null]},
+    "account_number": {"title": "口座番号", "type": ["string", "null"], "description": "半角数字1～7桁。先頭の0も転記"},
+    "account_holder_kana": {"title": "口座名義（半角カナ）", "type": ["string", "null"]},
+    "fee_bearer": {"title": "振込手数料", "type": ["string", "null"], "enum": ["振込人負担", "受取人負担", null]},
+    "items": {
+      "title": "請求明細", "type": "array",
+      "description": "金額のある費目を原本順に、0円や非課税の行も含める。金額のない見出し、日報、集計欄は除外。請求書本体と納品書などで重なる行は一方だけを記録。該当なしは空配列。",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["description", "period", "quantity", "unit_price", "amount", "tax_included", "tax_rate", "page"],
+        "properties": {
+          "description": {"title": "品目・内容", "type": ["string", "null"]},
+          "period": {"title": "利用日・対象期間", "type": ["string", "null"]},
+          "quantity": {"title": "数量", "type": ["number", "null"]},
+          "unit_price": {"title": "単価", "type": ["number", "null"]},
+          "amount": {"title": "金額", "type": ["integer", "null"], "description": "行に記載された金額（円）"},
+          "tax_included": {"title": "税区分", "type": ["boolean", "null"], "description": "税込はtrue、税抜はfalse、明示なしと非課税はnull"},
+          "tax_rate": {"title": "税率（%）", "type": ["integer", "null"], "description": "明細に明記された消費税率。10%は10。明記なしと非課税はnull"},
+          "page": {"title": "ページ", "type": ["integer", "null"], "description": "金額が掲載されたページ。先頭は1"}
+        }
+      }
+    },
+    "tax_breakdown": {
+      "title": "税率別内訳", "type": "array",
+      "description": "税率別に原文の対象額と消費税を記録。対象0円も記録し、空欄の税額はnull。税率の記載がなければ空配列。非課税の合計は含めずnotesに記録。",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["rate", "base", "tax"],
+        "properties": {
+          "rate": {"title": "税率（%）", "type": ["integer", "null"], "description": "10%は10、8%は8"},
+          "base": {"title": "税抜対象額", "type": ["integer", "null"], "description": "税抜と確かめられる対象額、円。税込の対象額しかない場合や判別できない場合はnull。税額を引いて求めない"},
+          "tax": {"title": "消費税", "type": ["integer", "null"], "description": "税率ごとに明記された消費税額、円。空欄はnull、明記された0円は0"}
+        }
+      }
+    },
+    "notes": {"title": "確認事項", "type": ["string", "null"], "description": "確認を要する事実をページ番号付きで短く記録。税抜額の記載なし、非課税の行、明細の省略、見本の表示など。なければnull"}
+  }
+}

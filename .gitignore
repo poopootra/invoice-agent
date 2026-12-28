@@ -1,0 +1,34 @@
+.env*
+!.env.example
+.local*
+.omc/
+.omx/
+.venv/
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db*
+*.dat
+*.zgn
+# 書き込みの途中で強制終了したときに残る、全銀ファイルの下書き
+*.tmp
+# 原本、顧客マスター、README の例で使う読み取り結果。架空の見本だけを末尾で戻す
+*.[pP][dD][fF]
+*.csv
+/extract.json
+*.log
+.coverage
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.DS_Store
+
+!examples/customers.demo.csv
+!tests/fixtures/demo.csv
+!tests/fixtures/demo.pdf
+!tests/fixtures/masked.pdf

@@ -1,0 +1,24 @@
+{
+  "name": "@invoice/cli",
+  "version": "0.1.0",
+  "description": "請求書台帳のコマンド。AI向けの操作はMCPと同じ処理を使う",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/main.ts"
+  },
+  "scripts": {
+    "start": "node --import tsx src/index.ts",
+    "test": "node --import tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@invoice/core": "workspace:*",
+    "@invoice/mcp": "workspace:*",
+    "@invoice/pdf": "workspace:*",
+    "@invoice/schemas": "workspace:*"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0"
+  }
+}

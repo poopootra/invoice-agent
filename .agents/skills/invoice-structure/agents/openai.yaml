@@ -1,0 +1,4 @@
+interface:
+  display_name: "請求書の構造化"
+  short_description: "請求書の全ページから見える金額と振込情報を取り出し、確認箇所を示します"
+  default_prompt: "$invoice-structure で添付の請求書を指定スキーマに合わせて抽出してください。"

@@ -1,0 +1,4 @@
+customer_id,customer_name,bank_code,branch_code,account_type,account_number,account_holder_kana
+DEMO-001,株式会社あおば映像,0000,001,1,0012345,ｶ)ｱｵﾊﾞｴｲｿﾞｳ
+DEMO-002,合同会社かえで企画,0000,002,1,0023456,ﾄﾞ)ｶｴﾃﾞｷｶｸ
+DEMO-003,株式会社つばさ情報,0000,003,1,0034567,ｶ)ﾂﾊﾞｻｼﾞﾖｳﾎｳ

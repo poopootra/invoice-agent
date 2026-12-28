@@ -1,0 +1,24 @@
+{
+  "name": "@invoice/mcp",
+  "version": "0.1.0",
+  "description": "AIアプリが標準入出力で使うローカルMCPサーバー",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/server.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "start": "node --import tsx src/index.ts",
+    "test": "node --import tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@invoice/core": "workspace:*",
+    "@invoice/schemas": "workspace:*",
+    "@modelcontextprotocol/server": "2.6.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0"
+  }
+}

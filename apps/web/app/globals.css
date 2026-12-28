@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./shadcn.css";
+
+/* 明るい紙面だけを用意する。OSの設定ではなく .dark クラスにだけ反応させ、暗色の指定を無効にする。 */
+@custom-variant dark (&:is(.dark *));
+/* 横または縦に狭い画面では、固定枠をやめてページ全体を縦に送る。 */
+@custom-variant stacked {
+  @media (max-width: 780px), (max-height: 560px) {
+    @slot;
+  }
+}
+
+/* 単位が混ざると幅の順に並ばず、狭い画面向けの指定が負ける。すべて px で定義する。 */
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-2xs: 366px; /* 余白をさらに詰める */
+  --breakpoint-xs: 526px; /* 振込額を請求額の列にまとめる */
+  --breakpoint-sm: 681px; /* 支払期限を省き、確認表を縦に並べる */
+  --breakpoint-md: 781px; /* 原本と編集を縦に並べる */
+  --breakpoint-lg: 1001px; /* 請求番号を省く */
+  --breakpoint-xl: 1201px; /* 発行日を省く */
+}
+
+@theme inline {
+  --font-sans:
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans CJK JP",
+    "Yu Gothic UI", sans-serif;
+  --font-heading: var(--font-sans);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-canvas: var(--canvas);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-brand: var(--brand);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-border: var(--success-border);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-border: var(--warning-border);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * yokohama-sougyou.com の緑 #119b44、紺 #1c296a、橙 #f47a2f、赤 #cf0000 と、それぞれの淡い色に合わせる。
+ * 緑（--brand）は白との差が約3.6:1のため、枠・選択の印・アイコンに使う。小さな文字と白い文字の背景には、
+ * 緑・橙とも同じ色合いのまま濃くした --primary と --warning-foreground を使う。
+ */
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #222222;
+  --surface: #f7f7f7;
+  --canvas: #e0e0e0;
+  --card: #ffffff;
+  --card-foreground: #222222;
+  --popover: #ffffff;
+  --popover-foreground: #222222;
+  --brand: #119b44;
+  --primary: #0d7433;
+  --primary-foreground: #ffffff;
+  --secondary: #e9f2e9;
+  --secondary-foreground: #0b652c;
+  --muted: #edeef3;
+  --muted-foreground: #565b6e;
+  --accent: #e9f2e9;
+  --accent-foreground: #0b652c;
+  --destructive: #cf0000;
+  --success: #dce9dc;
+  --success-foreground: #0b652c;
+  --success-border: #b4ceb3;
+  --warning: #fdefe7;
+  --warning-foreground: #a64509;
+  --warning-border: #f3cdb4;
+  --info: #edeef3;
+  --info-foreground: #1c296a;
+  --toast: #1c296a;
+  --toast-foreground: #ffffff;
+  --toast-error: #fdeaea;
+  --toast-error-foreground: #a60000;
+  --border: #d9d9d9;
+  --input: #868b9c;
+  --ring: var(--brand);
+  --sidebar: #1c296a;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #1c296a;
+  --sidebar-accent: #33407a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #4a549e;
+  --sidebar-ring: #ffffff;
+  --radius: 0.5625rem;
+  --gutter: clamp(24px, 4vw, 64px);
+  --panel: 24px;
+}
+
+@media (max-width: 1200px) {
+  :root {
+    --gutter: 24px;
+    --panel: 20px;
+  }
+}
+
+@media (max-width: 1000px) {
+  :root {
+    --gutter: 18px;
+    --panel: 16px;
+  }
+}
+
+@media (max-width: 780px) {
+  :root {
+    --gutter: 14px;
+  }
+}
+
+@media (max-width: 525px) {
+  :root {
+    --gutter: 12px;
+    --panel: 14px;
+  }
+}
+
+@media (max-width: 365px) {
+  :root {
+    --gutter: 8px;
+    --panel: 10px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-color: color-mix(in oklab, var(--muted-foreground) 50%, transparent) transparent;
+    scrollbar-width: thin;
+  }
+
+  html {
+    /* 縦並びの詳細で、Tab移動した項目が固定された保存ボタンの裏に隠れないようにする。 */
+    @apply stacked:scroll-pb-20;
+  }
+
+  body {
+    @apply bg-surface font-sans text-sm text-foreground;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 25%, transparent);
+  }
+}
+
+/* 公式部品のフォーカスの枠は半透明で、白地との差が3:1に届かない。 */
+:focus-visible {
+  --tw-ring-color: var(--ring);
+}
+
+/* 紺の上では緑の枠が見えない。 */
+[data-sidebar="sidebar"] {
+  --ring: var(--sidebar-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

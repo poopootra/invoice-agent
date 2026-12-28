@@ -1,0 +1,4 @@
+interface:
+  display_name: "請求書一覧と全銀総合振込"
+  short_description: "請求書を会社ごとに一覧・検索し、全銀協の総合振込用ファイルを検査、作成、保存します"
+  default_prompt: "$zengin-transfer で、指定する会社の確認済み請求書を調べ、指定日の全銀ファイルを作成して保存してください。"

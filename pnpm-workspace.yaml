@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - packages/*
+
+# better-sqlite3 と protobufjs は、スクリプトを実行しなくても同梱のファイルだけで動く。
+allowBuilds:
+  better-sqlite3: false
+  esbuild: false
+  protobufjs: false
+  sharp: false
+  unrs-resolver: true

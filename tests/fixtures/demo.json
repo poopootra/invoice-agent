@@ -1,0 +1,49 @@
+{
+  "issuer": "株式会社サンプル",
+  "recipient": "架空商事株式会社",
+  "invoice_number": "TEST-0007",
+  "issued_on": "2028-02-01",
+  "due_on": "2028-02-29",
+  "due_text": "2028年2月末",
+  "subtotal": 12000,
+  "tax": 1200,
+  "total": 13200,
+  "bank_name": "テスト銀行",
+  "bank_code": "0000",
+  "branch_name": "架空支店",
+  "branch_code": "012",
+  "account_type": "1",
+  "account_number": "0012345",
+  "account_holder_kana": "ｶ)ｻﾝﾌﾟﾙ",
+  "fee_bearer": "振込人負担",
+  "items": [
+    {
+      "description": "校正費",
+      "period": null,
+      "quantity": 1,
+      "unit_price": 8000,
+      "amount": 8000,
+      "tax_included": false,
+      "tax_rate": null,
+      "page": 1
+    },
+    {
+      "description": "資料制作費",
+      "period": null,
+      "quantity": 2,
+      "unit_price": 2000,
+      "amount": 4000,
+      "tax_included": false,
+      "tax_rate": null,
+      "page": 1
+    }
+  ],
+  "tax_breakdown": [
+    {
+      "rate": 10,
+      "base": 12000,
+      "tax": 1200
+    }
+  ],
+  "notes": "1ページ目に動作検証用の見本と明記。すべて架空のデータで、実際の支払いは不要。"
+}

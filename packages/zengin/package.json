@@ -1,0 +1,16 @@
+{
+  "name": "@invoice/zengin",
+  "version": "0.1.0",
+  "description": "全銀協の総合振込（Shift_JIS、120バイト固定長）の検査と作成",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./errors": "./src/errors.ts"
+  },
+  "scripts": {
+    "test": "node --import tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  }
+}

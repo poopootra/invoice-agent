@@ -1,0 +1,22 @@
+{
+  "name": "@invoice/schemas",
+  "version": "0.1.0",
+  "description": "請求書の型と検査、名称の表記の統一、顧客マスターCSVの照合",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./customers": "./src/customers.ts",
+    "./server": "./src/server.ts"
+  },
+  "scripts": {
+    "test": "node --import tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@invoice/zengin": "workspace:*",
+    "ajv": "^8.21.0",
+    "zod": "^4.0.0"
+  }
+}
