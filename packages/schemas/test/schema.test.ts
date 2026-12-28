@@ -247,7 +247,7 @@ test("参照先を、独自の項目・符号化した名前・$idのある定�
       行: { $id: "row", $ref: "#/$defs/t", $defs: { t: text } },
       列: { $id: "column", $ref: "#t", $defs: { t: { $anchor: "t", ...text } } },
     },
-    独自: { 組: [1, { "a/b~c": text }] },
+    独自: { 組: [1, { "a/b~1": text }] },
     // 注記の中の $id と $anchor は、重なっていても参照に影響しない。
     出典: [
       { $id: "row", $anchor: "t" },
@@ -260,14 +260,15 @@ test("参照先を、独自の項目・符号化した名前・$idのある定�
     "#/$defs/値/const",
     "#/$defs/行",
     "#/$defs/列",
-    "#/独自/組/1/a~1b~0c",
+    "#/独自/組/1/a~1b~01",
   ]) {
     judges(only({ $ref }, rest), ["x"], [null, 1, text])
   }
+  judges(only(rest.$defs.行, rest), ["x"], [null, 1])
   // 参照先としても使う値を、const では値として比べる。
   judges(only({ $ref: "#/$defs/値" }, rest), [text], ["x", { type: "string" }])
   // 独自の項目の中の $anchor は、名前では見つからない。
-  refuses(() => only({ $ref: "#x" }, { 独自: { $anchor: "x" } }), REFERENCE)
+  refuses(() => only({ $ref: "#x" }, { 独自: [{ $anchor: "x" }] }), REFERENCE)
 })
 
 test("$dynamicRefは、同じ名前の$dynamicAnchorのうち外側の定義を使う", () => {
@@ -278,6 +279,8 @@ test("$dynamicRefは、同じ名前の$dynamicAnchorのうち外側の定義を�
     ["#x", { $dynamicAnchor: "x", ...text }],
   ] as const) {
     judges(only({ $dynamicRef }, { $defs: { x } }), ["x"], [1, { a: "x" }])
+    const both = only({ $dynamicRef, allOf: [{ minLength: 2 }] }, { $defs: { x } })
+    judges(both, ["xy"], ["x", 1])
   }
   const tree = {
     $id: "https://example.invalid/tree",
@@ -307,6 +310,7 @@ test("参照先がない定義と、終わらない定義を断り、外部に�
   const request = t.mock.method(globalThis, "fetch")
   refuses(() => only({ $ref: "#/$defs/なし" }), REFERENCE)
   refuses(() => only({ $ref: "#なし" }), REFERENCE)
+  refuses(() => only({ $ref: "#/$defs/constructor" }, { $defs: {} }), REFERENCE)
   refuses(
     () =>
       only(
@@ -607,6 +611,9 @@ test("数値・文字数・配列の条件を確かめる", () => {
     [{ type: "integer" }, [1, -1, 0], [1.5, "1", true]],
     [{ type: "number" }, [1, 0.5], ["1", null, NaN]],
     [{ exclusiveMinimum: 0, maximum: 10 }, [0.1, 10], [0, 10.1]],
+    [{ minimum: 0, exclusiveMaximum: 10 }, [0, 9.9], [-0.1, 10]],
+    [{ minItems: 1, maxItems: 2 }, [[1], [1, 2]], [[], [1, 2, 3]]],
+    [{ minProperties: 1, maxProperties: 1 }, [{ b: 1 }], [{}, { b: 1, c: 2 }]],
     [{ maxLength: 1 }, ["😀", "あ"], ["😀😀", "e\u0301"]],
     [
       { uniqueItems: true },
@@ -633,6 +640,7 @@ test("数値・文字数・配列の条件を確かめる", () => {
 })
 
 test("配列に必要な値の数を、入れ子の行ごとに数える", () => {
+  const integer = { type: "integer" }
   const contains = { const: 1 }
   for (const [spec, valid, invalid] of [
     [
@@ -652,7 +660,7 @@ test("配列に必要な値の数を、入れ子の行ごとに数える", () =>
         [[1], []],
       ],
     ],
-    [{ prefixItems: [true, true], contains }, [[1], [2, 1], [2, 2, 1]], [[], [2], [2, 2]]],
+    [{ prefixItems: [integer, integer], contains }, [[1], [2, 1], [2, 2, 1]], [[], [2], [2, 2]]],
     [{ contains, minContains: 0 }, [[], [2], [1, 1]], []],
     [{ contains, minContains: 0, maxContains: 1 }, [[], [1, 2]], [[1, 1]]],
     [{ contains: false }, ["配列以外"], [[], [1]]],
@@ -671,7 +679,7 @@ test("ほかの宣言で検査していない項目だけに、unevaluatedの条
     [
       { if: type, then: fee, else: memo, unevaluatedProperties },
       [{ 種別: "追加" }, { 種別: "追加", 手数料: 1 }, { 備考: "a" }],
-      [{ 種別: "追加", 備考: "a" }, { 手数料: 1 }, { 備考: "a", 手数料: 1 }, {}],
+      [{ 種別: "追加", 備考: "a" }, { 種別: "追加", constructor: 1 }, { 備考: "a", 手数料: 1 }, {}],
     ],
     [
       { anyOf: [type, memo], unevaluatedProperties },
@@ -680,6 +688,14 @@ test("ほかの宣言で検査していない項目だけに、unevaluatedの条
         { 種別: "取消", 備考: "a" },
         { 種別: "追加", 備考: 1 },
         { 種別: "追加", 手数料: 1 },
+      ],
+    ],
+    [
+      { oneOf: [type, memo], unevaluatedProperties },
+      [{ 種別: "追加" }, { 備考: "a" }],
+      [
+        { 種別: "追加", 備考: "a" },
+        { 備考: "a", 手数料: 1 },
       ],
     ],
     [
@@ -697,6 +713,12 @@ test("ほかの宣言で検査していない項目だけに、unevaluatedの条
       [{ 備考: "a", 他: "b" }],
     ],
     [
+      { allOf: [{ additionalProperties: { type: "integer" } }], unevaluatedProperties },
+      [{}, { 手数料: 1 }],
+      [{ 手数料: "a" }],
+    ],
+    [{ allOf: [{ items: { type: "integer" } }], unevaluatedItems }, [[], [1, 2]], [["a"]]],
+    [
       { prefixItems: [true], contains: { type: "string" }, unevaluatedItems },
       [["a"], [1, "a"], [1, "a", "b"]],
       [[1], [1, "a", 2], []],
@@ -710,11 +732,17 @@ test("ほかの宣言で検査していない項目だけに、unevaluatedの条
       [[], [1], [1, 2]],
       [[2], [1, 2, 3]],
     ],
-    // Ajvの記録では、値を調べる途中で例外になる組み合わせ。
+    // Ajvのままでは、条件に当てはまらない値で例外になる組み合わせ。
     [
-      { if: type, then: fee, patternProperties: { "^x-": true } },
-      [{ 種別: "追加", 手数料: 1, "x-a": 1 }, { 手数料: "a" }],
-      [{ 種別: "追加", 手数料: "a", "x-a": 1 }],
+      { if: type, then: fee, patternProperties: { "^x-": { type: "integer" } } },
+      [
+        { 種別: "追加", 手数料: 1, "x-a": 1 },
+        { 手数料: "a", "x-a": 1 },
+      ],
+      [
+        { 種別: "追加", 手数料: "a", "x-a": 1 },
+        { 種別: "追加", "x-a": "a" },
+      ],
     ],
   ] as const) {
     judges(only(spec), valid, invalid)
